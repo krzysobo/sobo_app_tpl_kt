@@ -1,15 +1,11 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-//    kotlin("multiplatform") version "2.1.0"
-//    id("com.android.library") version "8.9.1"
-//    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.21" // Optional, if you need serialization
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidKotlinMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.serialization)
-//    id("maven-publish")
     id("build-sobo-resources")
 }
 
@@ -40,10 +36,6 @@ kotlin {
             isIncludeAndroidResources = true   // Robolectric: Android resources, manifest, assets
         }
     }
-
-//    androidTarget {
-////        publishLibraryVariants("release")
-//    }
 
     jvm("desktop")
 
@@ -85,15 +77,12 @@ kotlin {
                 implementation(libs.compose.material.icons.extended)  // icons for desktop/others
                 implementation(libs.multiplatform.settings)
                 kotlin.srcDir(layout.buildDirectory.dir("generated/source/kmp/main/kotlin"))
-                // Add other common dependencies (e.g., kotlinx.serialization if needed)
             }
         }
         getByName("androidMain") {
             dependencies {
                 implementation(libs.compose.ui.tooling.preview)
                 implementation(libs.androidx.activity.compose)
-
-                // Android-specific dependencies, if any
             }
         }
         getByName("desktopMain") {
@@ -101,8 +90,6 @@ kotlin {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutines.swing)
                 implementation(libs.compose.material.icons.extended)  // icons for desktop/others
-
-                // Desktop-specific dependencies, if any
             }
         }
     }
